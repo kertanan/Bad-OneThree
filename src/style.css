@@ -1,0 +1,231 @@
+/* Reset CSS */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f2f5;
+}
+
+/* Container Utama dengan Gradient Background sesuai permintaan */
+.main-background {
+    width: 95%;
+    max-width: 1100px;
+    height: 85vh;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    overflow: hidden;
+    
+    /* GRADIENT: Kiri (Biru) -> Kanan (Putih) */
+    background: linear-gradient(90deg, #004e89 0%, #004e89 30%, #f8f9fa 60%, #ffffff 100%);
+    display: flex;
+}
+
+.main-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- SIDEBAR KIRI (35% Lebar) --- */
+.sidebar-left {
+    width: 35%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white; /* Text putih karena background biru */
+}
+
+.logo-image {
+    width: 160px;
+    height: auto;
+    margin-bottom: 20px;
+    background: white; /* Kotak putih kecil di belakang logo agar logo terlihat jelas */
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.app-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.app-subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.version-info {
+    margin-top: auto;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* --- KONTEN KANAN (65% Lebar) --- */
+.content-right {
+    width: 65%;
+    padding: 30px;
+    display: flex;
+    flex-direction: row; /* Sejajar ke samping jika muat */
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    /* Karena background parent sudah gradasi ke putih, area ini transparan saja */
+}
+
+/* --- CARD STYLES --- */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Kartu Scan lebih besar */
+.scan-card {
+    flex: 1.5; /* Lebih lebar */
+    height: 450px; /* Tinggi fix agar rapi */
+    justify-content: space-between;
+}
+
+/* Kartu Generate lebih kecil */
+.generate-card {
+    flex: 1; /* Lebih sempit */
+    height: 400px;
+    justify-content: center;
+}
+
+/* --- STATE 1: PLACEHOLDER (Belum Scan) --- */
+#scan-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #777;
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: #eef2f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #004e89;
+    margin-bottom: 15px;
+}
+
+/* --- STATE 2: ACTIVE (Sedang Scan) --- */
+#scan-active {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#reader-wrapper {
+    width: 100%;
+    height: 220px;
+    background: black;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+#reader {
+    width: 100%;
+    height: 100%;
+}
+#reader video { object-fit: cover; width: 100% !important; height: 100% !important; }
+
+/* --- BUTTONS --- */
+.primary-btn {
+    background: #004e89;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s;
+    font-weight: 600;
+}
+.primary-btn:hover { background: #003865; transform: scale(1.05); }
+
+.danger-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.secondary-btn {
+    background: white;
+    border: 2px solid #004e89;
+    color: #004e89;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+}
+.secondary-btn:hover { background: #f0f8ff; }
+
+.controls {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    max-width: 150px;
+}
+
+/* --- STATUS BOX --- */
+.status-box {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    width: 100%;
+}
+.status-box.hidden { display: none; }
+.status-box.success { background: #d1e7dd; color: #0f5132; }
+.status-box.error { background: #f8d7da; color: #842029; }
+
+/* QR Canvas */
+#qr-canvas { width: 180px !important; height: 180px !important; }
